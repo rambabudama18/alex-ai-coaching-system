@@ -1,120 +1,107 @@
-# alex-ai-coaching-system
-Deterministic synthetic athlete history generator, safeguarding access control, rules engine, and API for youth sports coaching.
+# Alex AI — SHOT Clubhouse × UEL Starter Code
 
+MSc placement project — Oct 2026 – Jan 2027  
+**SYNTHETIC DATA ONLY. Never real children's records.**
 
+---
 
-Alex AI — Youth Sports Coaching & Safeguarding Platform
+## Team & Streams
 
-A modular, multi-stream coaching and safeguarding engine designed to model youth athlete progression, enforce data-minimisation and access controls at the schema/creation layer, and generate structured coaching guidance across four distinct coaching modes.
+| Stream | Owner | File | Status |
+|--------|-------|------|--------|
+| 1 — Synthetic History Generator | Rambabu | `stream1_data/generator.py` | ✅ Done |
+| 1 — JSON Schemas | Rambabu | `stream1_data/schemas.py` | ✅ Done |
+| 2 — FastAPI Service | Rohith | `stream2_api/main.py` | ✅ Done |
+| 3 — Rules Baseline Engine | Deepthi | `stream3_engine/rules_engine.py` | ✅ Done |
+| 5 — Access Check Layer | Sindhu | `stream5_access/access_check.py` | ✅ Done |
+| Integration Tests | All | `tests/test_integration.py` | ✅ 32/32 |
 
-System Architecture
+---
 
-The platform is organised into decoupled streams that separate synthetic data generation, API transport, safeguarding access enforcement, and rules-based coaching evaluation:
+## Quick start
 
-┌──────────────────────────────────────────────────────────┐
-│ Stream 1: Synthetic Data Generator & Schema Contracts    │
-│ (stream1_data/generator.py, stream1_data/schemas.py)     │
-└───────────────────────────┬──────────────────────────────┘
-                            │
-            ┌───────────────┴───────────────┐
-            ▼                               ▼
-┌───────────────────────┐       ┌──────────────────────────┐
-│ Stream 5: Access &    │       │ Evaluation & Integration │
-│ Policy Sanitisation   │       │ Test Suite               │
-│ (stream5_access/)     │       │ (tests/test_integration) │
-└───────────┬───────────┘       └────────────▲─────────────┘
-            │                                │
-            ▼                                │
-┌───────────────────────┐       ┌────────────┴─────────────┐
-│ Stream 3: Rules       │◄─────►│ Stream 2: Service API    │
-│ Engine (4 Alex Modes) │       │ (stream2_api/main.py)    │
-└───────────────────────┘       └──────────────────────────┘
-Repository Layoutalex-ai/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                  # Automated test suite execution on push & PR
-├── .vscode/
-│   ├── launch.json                 # Local debug configurations
-│   └── settings.json               # Workspace formatting & Python settings
-├── stream1_data/
-│   ├── fixtures/                   # Deterministic seed=42 scenario datasets
-│   │   ├── history_steady_growth_seed42.json
-│   │   ├── history_plateau_seed42.json
-│   │   ├── history_confidence_drop_seed42.json
-│   │   └── history_missing_reflections_seed42.json
-│   ├── generator.py                # Seeded synthetic athlete history generator
-│   └── schemas.py                  # JSON Schema (draft-07) data contracts
-├── stream2_api/
-│   └── main.py                     # API layer exposing coaching & history endpoints
-├── stream3_engine/
-│   └── rules_engine.py             # Four Alex Modes coaching evaluation engine
-├── stream5_access/
-│   └── access_check.py             # Safeguarding & role-based sanitisation layer
-├── tests/
-│   └── test_integration.py         # End-to-end cross-stream integration tests
-├── .gitignore
-├── README.md
-└── requirements.txt
-Safeguarding & Privacy by DesignZero Real Youth Data: All training histories are synthetically generated to replicate realistic youth coaching edge cases without exposing real minors' records.Creation-Layer Data Minimisation: Rather than filtering sensitive fields post-hoc, the generator and schema contracts block dateOfBirth and health/medical attributes by design. Athletes are categorised strictly by ageTier:under1313-1516-17adultStrict Schema Contracts (stream1_data/schemas.py): Every generated history validates against JSON Schema (draft-07) across five connected entity types (athlete profile, training sessions, coach observations, athlete self-report answers, and curriculum items), enforcing required provenance metadata (authorId, authorRole, frameworkVersion, and ageTier).Pre-Evaluation Access Enforcement (stream5_access/access_check.py): Incoming histories are verified and sanitised according to age-tier and role policies before entering the rules engine.Deterministic Scenario Fixtures (Stream 1)All fixtures are produced using a seeded random number generator (seed=42) to ensure bit-for-bit reproducibility across local development, integration testing, and downstream evaluation harnesses.Fixture FileCoaching ScenarioModelled BehaviourDataset Volumehistory_steady_growth_seed42.jsonSteady GrowthConsistent progression across all PERFORM pillars10 sessions, 50 observations, 100 answershistory_plateau_seed42.jsonPlateauMid-season progression stall across key indicators10 sessions, 50 observations, 100 answershistory_confidence_drop_seed42.jsonConfidence DropDivergence between athlete self-ratings and coach observations10 sessions, 50 observations, 100 answershistory_missing_reflections_seed42.jsonMissing ReflectionsSparse athlete self-reporting / low reflection engagement10 sessions, 50 observations, 67 answersGetting StartedPrerequisitesPython 3.11+pip and venv1. Local Environment Setuppython3 -m venv .venv
-source .venv/bin/activate        # On Windows: .venv\Scripts\activate
-pip install --upgrade pip
-pip install -r requirements.txt
-2. Regenerate Deterministic Fixturespython3 stream1_data/generator.py --outdir ./stream1_data/fixtures
-3. Run the Integration Test Suitepytest -v
-Engineering PracticesDeterministic Testing: Seeded data generation guarantees repeatable inputs for regression and policy verification.Contract-First Validation: Schema validation catches structural or safeguarding regressions at generation time before downstream services consume data.Automated CI: GitHub Actions executes the full test suite on every push and pull request targeting main.
+```bash
+# Generate synthetic fixtures (10 sessions × 4 scenarios)
+python stream1_data/generator.py --outdir stream1_data/fixtures
 
+# Run the rules engine smoke test
+PYTHONPATH=stream1_data python stream3_engine/rules_engine.py
 
+# Run Stream 5 access + injection tests (14 cases)
+python stream5_access/access_check.py
 
+# Run the full integration suite (32 assertions)
+python tests/test_integration.py
 
-.gitignore
+# Start the FastAPI service (needs: pip install fastapi uvicorn pydantic)
+cd stream2_api && uvicorn main:app --reload
+# Then: GET http://localhost:8000/docs
+```
 
-Python bytecode & caches
+---
 
-pycache/
-*.py[cod]
-*$py.class
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.coverage
-htmlcov/
+## Architecture summary
 
-Virtual environments
+```
+REQUEST
+  │
+  ▼
+Stream 5: AccessCheckLayer.check_access()
+  │  ← age_tier policy table, consent gate (DETERMINISTIC, pre-retrieval)
+  │  → HTTP 403 if denied — zero data enters engine
+  ▼
+Stream 1: generate_history()  ← synthetic fixture OR real Supabase query (Phase 3)
+  │
+  ▼
+Stream 5: sanitise_history()
+  │  ← strip blocked health fields (sleepHours, readinessRating, DOB…)
+  │  ← wrap free text in <untrusted_observation_text> tags
+  │  ← strip injection patterns
+  ▼
+Stream 3: RulesBaseline.run_all_modes()
+  │  ← deterministic Python, <5ms, no network, no LLM
+  │  → all outputs: reviewStatus = PENDING_COACH_APPROVAL
+  ▼
+Stream 2: FastAPI stores recommendation bundle
+  │
+  ▼
+Coach reviews via POST /api/v1/recommendations/{id}/review
+  │  → APPROVED | MODIFIED | REJECTED (state machine)
+  ▼
+Audit log (append-only) captures every action
+```
 
-.venv/
-venv/
-env/
+---
 
-macOS & OS artifacts
+## Key design rules (from UEL 04)
 
-.DS_Store
-__MACOSX/
-._*
+- **Safeguarding is enforced BEFORE any data enters the engine** — never by the LLM
+- Under-13: guardian proxy required; athletes cannot access their own data directly
+- 13–15: dual-consent; athletes see own answers only; recommendations need guardian approval
+- 16–17: minor protections active; athletes can view APPROVED recommendations
+- Revoked/expired consent → `HTTP 403 FORBIDDEN` immediately
+- All free text → `<untrusted_observation_text>` XML encapsulation
+- Blocked fields (`sleepHours`, `readinessRating`, `dateOfBirth`, medical data) are stripped at retrieval layer
+- All recommendations start as `PENDING_COACH_APPROVAL`
 
+---
 
-.github/workflows/ci.yml
+## Fixtures (Stream 1 → Stream 4)
 
-name: CI
+| File | Scenario | Sessions | Observations | Answers |
+|------|----------|----------|--------------|---------|
+| `history_steady_growth_seed42.json` | Steady growth | 10 | 50 | 100 |
+| `history_plateau_seed42.json` | Plateau | 10 | 50 | 100 |
+| `history_confidence_drop_seed42.json` | Confidence drop | 10 | 50 | 100 |
+| `history_missing_reflections_seed42.json` | Missing reflections | 10 | 50 | 67 |
 
-on:
-push:
-branches: [ main ]
-pull_request:
-branches: [ main ]
+Stream 4: load these into your evaluation harness. All IDs are stable across seeds.
 
-jobs:
-test:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: actions/setup-python@v5
-with:
-python-version: "3.12"
-- name: Install dependencies
-run: |
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install pytest
-- name: Run integration tests
-run: pytest -v
+---
+
+## Next steps (by 30 Nov demo)
+
+- [ ] Stream 4: load fixtures into eval harness, run 40-case suite (ORD + MIS + CON + PER + ADV)  
+- [ ] Stream 2: connect to Supabase dev schema (Zone 1)
+- [ ] All: replace stub curriculum items with real UEL 02 curriculum catalogue  
+- [ ] Phase 2: add RAG/LLM path behind feature flag (`USE_LLM=1`)

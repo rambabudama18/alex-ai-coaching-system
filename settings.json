@@ -1,0 +1,21 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/stream1_data",
+    "${workspaceFolder}/stream3_engine",
+    "${workspaceFolder}/stream5_access"
+  ],
+  "terminal.integrated.env.linux": {
+    "PYTHONPATH": "${workspaceFolder}/stream1_data:${workspaceFolder}/stream3_engine:${workspaceFolder}/stream5_access"
+  },
+  "terminal.integrated.env.osx": {
+    "PYTHONPATH": "${workspaceFolder}/stream1_data:${workspaceFolder}/stream3_engine:${workspaceFolder}/stream5_access"
+  },
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}/stream1_data;${workspaceFolder}/stream3_engine;${workspaceFolder}/stream5_access"
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  }
+}

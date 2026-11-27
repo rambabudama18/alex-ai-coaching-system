@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Stream 1 — Generate Fixtures",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/stream1_data/generator.py",
+      "args": ["--outdir", "${workspaceFolder}/stream1_data/fixtures"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Stream 2 — FastAPI Server",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "stream2_api.main:app",
+        "--reload",
+        "--port", "8000"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Stream 3 — Rules Engine Smoke Test",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/stream3_engine/rules_engine.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/stream1_data"
+      }
+    },
+    {
+      "name": "Stream 5 — Access Check Tests (14 cases)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/stream5_access/access_check.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Integration Tests (32 cases)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_integration.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
